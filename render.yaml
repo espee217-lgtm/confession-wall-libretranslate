@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: confession-wall-libretranslate
+    env: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: HOME
+        value: /tmp
+      - key: XDG_DATA_HOME
+        value: /tmp/.local/share
+      - key: XDG_CACHE_HOME
+        value: /tmp/.cache
+      - key: LT_HOST
+        value: 0.0.0.0
+      - key: LT_PORT
+        value: 5000
+      - key: LT_THREADS
+        value: 1
+      - key: LT_LOAD_ONLY
+        value: en,tl
+      - key: LT_CHAR_LIMIT
+        value: 3000
+      - key: LT_REQ_LIMIT
+        value: 60
+      - key: LT_DISABLE_WEB_UI
+        value: true
+      - key: LT_UPDATE_MODELS
+        value: true
